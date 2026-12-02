@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { useState, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import MeltHero from '@/components/MeltHero';
@@ -18,7 +18,6 @@ import { useQuery } from '@tanstack/react-query';
 import type { AppDispatch } from '@/store';
 import { addToCart } from '@/store/cartSlice';
 import { fadeIn, fadeUp, stagger } from '@/utils/motion';
-import { BRANDS } from '@/data/brands';
 import { type Product } from '@shared/types';
 import SEO from '@/components/SEO';
 import Newsletter from '@/components/Newsletter';
@@ -63,8 +62,6 @@ export default function Home() {
       const path = `/events/${eventTitle.toLowerCase().replace(' ', '-')}`;
       navigate(path);
    }, [navigate]);
-
-   const brandsData = useMemo(() => BRANDS, []);
 
    const eventsData = [
       { title: 'Wedding', image: '/images/collections/event_wedding_1775207370802.png', description: 'Atelier Wedding Truffles' },

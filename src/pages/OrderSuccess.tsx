@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight, ShoppingBag, Truck, PackageCheck } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Truck, PackageCheck } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';

@@ -226,7 +226,11 @@ export default function Header({ setIsCartOpen }: { setIsCartOpen: (open: boolea
 
             <div className={`hidden md:flex items-center gap-3 xl:gap-4 pr-4 xl:pr-6 border-r ${themeColors.border}`}>
               <Magnetic>
-                <button className={`${themeColors.text} hover:scale-110 transition-transform`}>
+                <button
+                  onClick={() => navigate('/shop')}
+                  aria-label="Search shop"
+                  className={`${themeColors.text} hover:scale-110 transition-transform`}
+                >
                   <Search size={16} />
                 </button>
               </Magnetic>
@@ -316,7 +320,17 @@ export default function Header({ setIsCartOpen }: { setIsCartOpen: (open: boolea
           <button onClick={() => { setIsWishlistOpen(true); setIsMobileMenuOpen(false); }} className={`flex items-center gap-3 text-sm font-body font-bold transition-colors ${isCelestialTheme ? 'text-white hover:text-aurora-cyan' : 'text-cocoa-deep hover:text-burnt-caramel'}`}>
             <Heart size={18} className={isCelestialTheme ? 'text-aurora-cyan' : 'text-burnt-caramel'} /> Wishlist
           </button>
-          <button onClick={() => { dispatch(openAuthModal()); setIsMobileMenuOpen(false); }} className={`flex items-center gap-3 text-sm font-body font-bold transition-colors ${isCelestialTheme ? 'text-white hover:text-aurora-cyan' : 'text-cocoa-deep hover:text-burnt-caramel'}`}>
+          <button
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              if (user) {
+                navigate('/profile');
+              } else {
+                dispatch(openAuthModal());
+              }
+            }}
+            className={`flex items-center gap-3 text-sm font-body font-bold transition-colors ${isCelestialTheme ? 'text-white hover:text-aurora-cyan' : 'text-cocoa-deep hover:text-burnt-caramel'}`}
+          >
             <User size={18} className={isCelestialTheme ? 'text-aurora-cyan' : 'text-burnt-caramel'} /> {user ? 'Profile' : 'Log In'}
           </button>
         </div>

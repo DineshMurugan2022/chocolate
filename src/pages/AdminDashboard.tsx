@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Package, X, Tag } from 'lucide-react';
 import { useDispatch } from 'react-redux';
-import { logout } from '@/store/authSlice';
+import { logoutUser } from '@/store/authSlice';
+import type { AppDispatch } from '@/store';
 import api from '@/utils/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { type Product, type Order, type Category } from '@shared/types';
@@ -18,14 +19,14 @@ import OrderDetailsModal from '@/components/admin/OrderDetailsModal';
 import { StatsCard } from '@/components/admin/AdminComponents';
 
 export default function AdminDashboard() {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<'inventory' | 'orders' | 'categories' | 'overview' | 'analytics'>('overview');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  
+
   const [uploadMode, setUploadMode] = useState<'url' | 'file' | 'camera'>('url');
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
 
   // Mutations
   const updateStatusMutation = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: string }) => 
+    mutationFn: async ({ id, status }: { id: string; status: string }) =>
       await api.patch(`/orders/${id}/status`, { status }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
@@ -183,13 +184,11 @@ export default function AdminDashboard() {
         data.append(key, value as string);
       }
     });
-    
+
     if (selectedFile) data.append('image', selectedFile);
     else data.append('image', formData.image);
 
     formData.images.forEach(img => data.append('images', img));
-    galleryFiles.forEach(file => data.append('images', file));
-
     galleryFiles.forEach(file => data.append('images', file));
 
     productMutation.mutate(data);
@@ -237,27 +236,27 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = () => {
-    dispatch(logout());
+    dispatch(logoutUser());
   };
 
   return (
     <div className="flex min-h-screen bg-transparent font-body text-cocoa-deep overflow-hidden selection:bg-burnt-caramel selection:text-white">
-      <Sidebar 
-        activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
-        isSidebarOpen={isSidebarOpen} 
-        setIsSidebarOpen={setIsSidebarOpen} 
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isSidebarOpen={isSidebarOpen}
+        setIsSidebarOpen={setIsSidebarOpen}
         logout={handleLogout}
       />
 
       <main className="flex-1 overflow-hidden flex flex-col relative">
-        <AdminHeader 
-          activeTab={activeTab} 
-          setIsSidebarOpen={setIsSidebarOpen} 
-          handleOpenModal={handleOpenModal} 
-          newCatName={newCatName} 
-          setNewCatName={setNewCatName} 
-          handleAddCategory={handleAddCategory} 
+        <AdminHeader
+          activeTab={activeTab}
+          setIsSidebarOpen={setIsSidebarOpen}
+          handleOpenModal={handleOpenModal}
+          newCatName={newCatName}
+          setNewCatName={setNewCatName}
+          handleAddCategory={handleAddCategory}
         />
 
         <div className="p-6 md:p-10 flex-1 overflow-y-auto custom-scrollbar">
@@ -272,42 +271,42 @@ export default function AdminDashboard() {
           ) : activeTab === 'inventory' ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-8">
               <div className="flex items-center justify-between border-b border-gold-soft/10 pb-4">
-                 <div className="flex items-center gap-4">
-                    <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Inventory</h2>
-                 </div>
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Admin Panel</span>
+                <div className="flex items-center gap-4">
+                  <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Inventory</h2>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Admin Panel</span>
               </div>
-              
+
               <InventoryTable products={products} loading={loading} handleOpenModal={handleOpenModal} handleDelete={handleDelete} />
             </motion.div>
           ) : activeTab === 'orders' ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-8">
-               <div className="flex items-center justify-between border-b border-gold-soft/10 pb-4">
-                 <div className="flex items-center gap-4">
-                    <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Orders</h2>
-                 </div>
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Order History</span>
+              <div className="flex items-center justify-between border-b border-gold-soft/10 pb-4">
+                <div className="flex items-center gap-4">
+                  <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Orders</h2>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Order History</span>
               </div>
               <OrdersTable orders={orders} loading={loading} handleUpdateOrderStatus={handleUpdateOrderStatus} setSelectedOrder={setSelectedOrder} />
             </motion.div>
           ) : activeTab === 'categories' ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-8">
-               <div className="flex items-center justify-between border-b border-gold-soft/10 pb-4">
-                 <div className="flex items-center gap-4">
-                    <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Categories</h2>
-                 </div>
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Manage Categories</span>
+              <div className="flex items-center justify-between border-b border-gold-soft/10 pb-4">
+                <div className="flex items-center gap-4">
+                  <h2 className="text-2xl font-bold text-gold-soft tracking-tight">Categories</h2>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-gold-soft/40">Manage Categories</span>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {categories.map((cat) => (
                   <motion.div key={cat._id} initial={{ opacity: 0, scale: 0.98 }} whileInView={{ opacity: 1, scale: 1 }} className="bg-black/40 backdrop-blur-xl p-6 rounded-2xl border border-gold-soft/10 shadow-2xl hover:border-gold-soft/30 transition-all group overflow-hidden">
-                     <div className="flex items-center justify-between relative z-10">
-                        <h4 className="text-lg font-bold text-gold-soft">{cat.name}</h4>
-                        <button onClick={() => handleDeleteCategory(cat._id)} className="p-2 rounded-lg bg-red-900/20 text-red-400 border border-red-500/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500/20">
-                           <X size={16} />
-                        </button>
-                     </div>
+                    <div className="flex items-center justify-between relative z-10">
+                      <h4 className="text-lg font-bold text-gold-soft">{cat.name}</h4>
+                      <button onClick={() => handleDeleteCategory(cat._id)} className="p-2 rounded-lg bg-red-900/20 text-red-400 border border-red-500/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500/20">
+                        <X size={16} />
+                      </button>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -320,12 +319,12 @@ export default function AdminDashboard() {
         </div>
       </main>
 
-      <ProductModal 
-        isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} 
+      <ProductModal
+        isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}
         editingProduct={editingProduct} formData={formData} setFormData={setFormData}
         categories={categories} uploadMode={uploadMode} setUploadMode={setUploadMode}
         previewImage={previewImage} handleFileChange={handleFileChange}
-        galleryFiles={galleryFiles} setGalleryFiles={setGalleryFiles} 
+        galleryFiles={galleryFiles} setGalleryFiles={setGalleryFiles}
         handleGalleryFileChange={handleGalleryFileChange}
         isCameraActive={isCameraActive} startCamera={startCamera} stopCamera={stopCamera} takePhoto={takePhoto}
         videoRef={videoRef} canvasRef={canvasRef} handleSubmit={handleSubmit}

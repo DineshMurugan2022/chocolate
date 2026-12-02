@@ -1,3 +1,4 @@
+import { useState, useMemo } from 'react';
 import { Search, Edit2, Trash2, Package } from 'lucide-react';
 
 import { type Product } from '@shared/types';
@@ -10,6 +11,19 @@ interface InventoryTableProps {
 }
 
 const InventoryTable = ({ products, loading, handleOpenModal, handleDelete }: InventoryTableProps) => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return products;
+    return products.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.brand && p.brand.toLowerCase().includes(q))
+    );
+  }, [products, searchQuery]);
+
   return (
     <div className="bg-black/40 backdrop-blur-3xl rounded-[20px] border border-gold-soft/10 overflow-hidden shadow-2xl">
       <div className="p-8 border-b border-gold-soft/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gold-soft/[0.02]">
@@ -27,6 +41,8 @@ const InventoryTable = ({ products, loading, handleOpenModal, handleDelete }: In
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gold-soft/30" size={14} />
           <input 
             type="text" 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
             className="pl-12 pr-6 py-3 bg-black/40 border border-gold-soft/10 rounded-full text-[11px] font-black uppercase tracking-[0.2em] focus:border-gold-soft focus:outline-none w-full md:w-80 transition-all text-gold-soft placeholder:text-gold-soft/10"
           />
@@ -49,7 +65,7 @@ const InventoryTable = ({ products, loading, handleOpenModal, handleDelete }: In
               <tr>
                 <td colSpan={5} className="px-8 py-40 text-center text-gold-soft/20 font-display italic text-2xl">Loading Products...</td>
               </tr>
-            ) : products.map((p) => (
+            ) : filteredProducts.map((p) => (
               <tr key={p._id} className="hover:bg-gold-soft/[0.03] transition-colors group">
                 <td className="px-8 py-6 flex items-center gap-6">
                   <div className="size-16 rounded-xl overflow-hidden border border-gold-soft/10 shadow-2xl shrink-0 p-1 bg-black/20">

@@ -1,8 +1,11 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
 import { ShoppingBag, ArrowUpRight, Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import type { RootState, AppDispatch } from '@/store';
+import { toggleWishlistItem } from '@/store/wishlistSlice';
+import { openAuthModal } from '@/store/authSlice';
 
 import { type Product } from '@shared/types';
 
@@ -14,6 +17,19 @@ interface ProductCardProps {
 const HoverRevealProductCard = memo(({ product, onAddToCart }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
+  const user = useSelector((state: RootState) => state.auth.user);
+  const wishlistItems = useSelector((state: RootState) => state.wishlist.items);
+  const isWishlisted = wishlistItems.some((item) => (item._id || item.id) === product._id);
+
+  const handleToggleWishlist = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!user) {
+      dispatch(openAuthModal());
+      return;
+    }
+    dispatch(toggleWishlistItem(product._id));
+  };
 
   return (
     <motion.div
@@ -77,10 +93,11 @@ const HoverRevealProductCard = memo(({ product, onAddToCart }: ProductCardProps)
                             <ShoppingBag size={14} />
                          </button>
                          <button
-                            onClick={(e) => { e.stopPropagation(); }}
-                            className="size-10 bg-white/40 border border-gold-soft/20 text-burnt-caramel/40 rounded-xl flex items-center justify-center hover:bg-white transition-all active:scale-90"
+                            onClick={handleToggleWishlist}
+                            aria-label="Toggle wishlist"
+                            className={`size-10 bg-white/40 border border-gold-soft/20 rounded-xl flex items-center justify-center hover:bg-white transition-all active:scale-90 ${isWishlisted ? 'text-rose-500' : 'text-burnt-caramel/40'}`}
                          >
-                            <Heart size={14} />
+                            <Heart size={14} fill={isWishlisted ? 'currentColor' : 'none'} />
                          </button>
                       </div>
                    </div>

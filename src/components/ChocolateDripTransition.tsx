@@ -1,5 +1,4 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import Logo from './Logo';
 
 interface ChocolateDripTransitionProps {

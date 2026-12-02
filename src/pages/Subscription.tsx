@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Sparkles, Gift, Calendar, Trophy, Check, ArrowRight, Star, Heart } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -25,6 +25,7 @@ export default function Subscription() {
 
   const tiers = [
     {
+      tierKey: 'bronze' as const,
       name: "Bronze Box",
       price: 3000,
       extra: "+1 Special Gift",
@@ -35,6 +36,7 @@ export default function Subscription() {
       icon: <Sparkles className="text-amber-600" size={32} />
     },
     {
+      tierKey: 'silver' as const,
       name: "Silver Box",
       price: 5000,
       extra: "+1 Premium Gift",
@@ -46,6 +48,7 @@ export default function Subscription() {
       popular: true
     },
     {
+      tierKey: 'gold' as const,
       name: "Gold Box",
       price: 10000,
       extra: "+1 Luxury Gift",
@@ -57,14 +60,15 @@ export default function Subscription() {
     }
   ];
 
-  const handleSubscribe = (tier: any) => {
+  const handleSubscribe = (tier: typeof tiers[number]) => {
     dispatch(addToCart({
-      id: `sub-${tier.name.toLowerCase()}`,
+      id: `sub-${tier.tierKey}`,
       name: `${tier.name} (Monthly)`,
       price: tier.price,
-      image: '/images/subscription-box.png', // Placeholder
+      image: '/images/subscription-box.png',
       quantity: 1,
-      category: 'Subscription'
+      category: 'Subscription',
+      subscriptionTier: tier.tierKey
     }));
     toast.success(`Welcome to the Society! ${tier.name} added.`);
     setIsCartOpen(true);
@@ -72,11 +76,11 @@ export default function Subscription() {
 
   return (
     <div className="min-h-screen bg-transparent text-cocoa-deep selection:bg-burnt-caramel selection:text-white overflow-x-hidden pt-32">
-      <SEO 
+      <SEO
         title="The British Chocolate Society | Premium Chocolate Subscriptions"
         description="Join an exclusive monthly journey through the world's finest cocoa. Tiered subscriptions curated for the true chocolate enthusiast."
       />
-      
+
       <Header setIsCartOpen={setIsCartOpen} />
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
@@ -87,14 +91,14 @@ export default function Subscription() {
         <FloatIcon delay={2}><div className="top-60 right-[25%]"><Gift size={35} className="text-gold-soft/20" /></div></FloatIcon>
 
         <div className="space-y-6 max-w-4xl mx-auto">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="font-body text-[11px] font-black uppercase tracking-[0.8em] text-burnt-caramel"
           >
             The Society Entry
           </motion.span>
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -102,7 +106,7 @@ export default function Subscription() {
           >
             Monthly <br /> <span className="italic font-light text-burnt-caramel/30 uppercase tracking-[0.2em]">Subscription</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -152,7 +156,7 @@ export default function Subscription() {
                 ))}
               </ul>
 
-              <button 
+              <button
                 onClick={() => handleSubscribe(tier)}
                 className="w-full py-6 bg-cocoa-deep text-white font-body text-[11px] font-black uppercase tracking-widest rounded-2xl group-hover:bg-burnt-caramel transition-all duration-500 flex items-center justify-center gap-4"
               >
@@ -163,56 +167,52 @@ export default function Subscription() {
         </div>
       </section>
 
-       {/* Gifting Section */}
-       <section className="px-6 py-40 lg:px-20 bg-white/20 border-y border-gold-soft/10 text-center">
-         <div className="max-w-4xl mx-auto space-y-12">
-           <div className="inline-block p-4 rounded-3xl bg-burnt-caramel/5 mb-6">
-             <Gift className="text-burnt-caramel" size={40} />
-           </div>
-           <h2 className="text-5xl md:text-7xl font-display font-black italic text-cocoa-deep">Subscription & <span className="text-burnt-caramel">Gift</span></h2>
-           <p className="font-serif text-2xl italic text-cocoa-deep/40 leading-relaxed">
-             Bestow the gift of monthly chocolate rituals upon a worthy peer. Our "Plus One" subscription allows you to send a premium box as a recurring gesture of refinement.
-           </p>
-           <div className="flex justify-center gap-8 pt-10">
-             <button className="px-12 py-6 border border-burnt-caramel text-burnt-caramel font-body text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-burnt-caramel hover:text-white transition-all">Send A Society Box</button>
-             <button className="px-12 py-6 bg-burnt-caramel text-white font-body text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-cocoa-deep transition-all">Gift Card Registry</button>
-           </div>
-         </div>
-       </section>
+      {/* Gifting Section */}
+      <section className="px-6 py-40 lg:px-20 bg-white/20 border-y border-gold-soft/10 text-center">
+        <div className="max-w-4xl mx-auto space-y-12">
+          <div className="inline-block p-4 rounded-3xl bg-burnt-caramel/5 mb-6">
+            <Gift className="text-burnt-caramel" size={40} />
+          </div>
+          <h2 className="text-5xl md:text-7xl font-display font-black italic text-cocoa-deep">Subscription & <span className="text-burnt-caramel">Gift</span></h2>
+          <p className="font-serif text-2xl italic text-cocoa-deep/40 leading-relaxed">
+            Bestow the gift of monthly chocolate rituals upon a worthy peer. Our "Plus One" subscription allows you to send a premium box as a recurring gesture of refinement.
+          </p>
+        </div>
+      </section>
 
       {/* Society Perks */}
       <section className="px-6 py-40 lg:px-20 overflow-hidden">
-         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
-            <div className="space-y-12">
-               <div className="space-y-4">
-                  <span className="font-body text-[12px] font-black uppercase tracking-[0.8em] text-burnt-caramel/40">The Member Protocol</span>
-                  <h2 className="text-6xl md:text-8xl font-display italic font-black text-cocoa-deep leading-[0.85]">Society <br /> Privileges</h2>
-               </div>
-               <div className="grid grid-cols-1 gap-10">
-                  {[
-                    { title: 'The Plus One Benefit', desc: 'Every box includes a hidden +1 gift artifact, rotating monthly between rare bars, tools, or event passes.' },
-                    { title: 'First Melt Access', desc: 'Acquire new limited-run collections 48 hours before the public shop opens.' },
-                    { title: 'Alchemist Community', desc: 'Direct digital access to our master apprentice for pairing advice and craft questions.' }
-                  ].map(p => (
-                    <div key={p.title} className="space-y-3 group border-l border-gold-soft/20 pl-8 hover:border-gold-soft transition-all">
-                      <h4 className="font-body text-[10px] font-black uppercase tracking-widest text-gold-soft">{p.title}</h4>
-                      <p className="font-serif italic text-lg text-white/30 leading-relaxed">{p.desc}</p>
-                    </div>
-                  ))}
-               </div>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+          <div className="space-y-12">
+            <div className="space-y-4">
+              <span className="font-body text-[12px] font-black uppercase tracking-[0.8em] text-burnt-caramel/40">The Member Protocol</span>
+              <h2 className="text-6xl md:text-8xl font-display italic font-black text-cocoa-deep leading-[0.85]">Society <br /> Privileges</h2>
             </div>
-            
-            <div className="relative aspect-square rounded-[60px] border border-gold-soft/10 bg-white/40 flex items-center justify-center p-12 overflow-hidden">
-               <div className="absolute inset-0 opacity-20">
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] bg-burnt-caramel blur-[100px] rounded-full" />
-               </div>
-               <Calendar className="text-burnt-caramel relative z-10 opacity-20" size={300} strokeWidth={0.5} />
-               <div className="absolute bottom-16 left-16 right-16 p-8 bg-white/60 backdrop-blur-2xl rounded-3xl border border-gold-soft/10 text-center">
-                  <p className="font-display italic text-2xl text-cocoa-deep">Next Dispatch: April 25th</p>
-                  <p className="font-body text-[9px] uppercase font-black tracking-widest text-burnt-caramel/40 mt-2">Cycle of the Midnight Cocoa</p>
-               </div>
+            <div className="grid grid-cols-1 gap-10">
+              {[
+                { title: 'The Plus One Benefit', desc: 'Every box includes a hidden +1 gift artifact, rotating monthly between rare bars, tools, or event passes.' },
+                { title: 'First Melt Access', desc: 'Acquire new limited-run collections 48 hours before the public shop opens.' },
+                { title: 'Alchemist Community', desc: 'Direct digital access to our master apprentice for pairing advice and craft questions.' }
+              ].map(p => (
+                <div key={p.title} className="space-y-3 group border-l border-gold-soft/20 pl-8 hover:border-gold-soft transition-all">
+                  <h4 className="font-body text-[10px] font-black uppercase tracking-widest text-gold-soft">{p.title}</h4>
+                  <p className="font-serif italic text-lg text-white/30 leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
             </div>
-         </div>
+          </div>
+
+          <div className="relative aspect-square rounded-[60px] border border-gold-soft/10 bg-white/40 flex items-center justify-center p-12 overflow-hidden">
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] bg-burnt-caramel blur-[100px] rounded-full" />
+            </div>
+            <Calendar className="text-burnt-caramel relative z-10 opacity-20" size={300} strokeWidth={0.5} />
+            <div className="absolute bottom-16 left-16 right-16 p-8 bg-white/60 backdrop-blur-2xl rounded-3xl border border-gold-soft/10 text-center">
+              <p className="font-display italic text-2xl text-cocoa-deep">Next Dispatch: April 25th</p>
+              <p className="font-body text-[9px] uppercase font-black tracking-widest text-burnt-caramel/40 mt-2">Cycle of the Midnight Cocoa</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <Footer />

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import api from '@/utils/api';
-import { ShoppingBag, Leaf, Zap, ShieldCheck, Heart, Droplets } from 'lucide-react';
+import { Leaf, ShieldCheck, Heart, Droplets } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';

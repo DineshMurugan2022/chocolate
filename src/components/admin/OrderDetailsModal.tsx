@@ -11,6 +11,7 @@ interface OrderDetailsModalProps {
 
 const OrderDetailsModal = ({ order, onClose }: OrderDetailsModalProps) => {
   if (!order) return null;
+  const orderUser = order.user && typeof order.user === 'object' ? (order.user as SharedUser) : null;
 
   return (
     <AnimatePresence>
@@ -67,14 +68,14 @@ const OrderDetailsModal = ({ order, onClose }: OrderDetailsModalProps) => {
                     <div className="size-12 rounded-xl bg-gold-soft/5 border border-gold-soft/10 flex items-center justify-center text-gold-soft/30"><User size={20} /></div>
                     <div>
                       <p className="text-[10px] font-black text-gold-soft/20 uppercase tracking-tight mb-1">Authenticated_Name</p>
-                      <p className="text-base font-display font-black text-gold-soft italic uppercase">{(order.user as SharedUser).name || 'ANONYMOUS_USER'}</p>
+                      <p className="text-base font-display font-black text-gold-soft italic uppercase">{orderUser?.name || 'ANONYMOUS_USER'}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-5 p-6 bg-black/40 border border-gold-soft/10 rounded-2xl shadow-xl">
                     <div className="size-12 rounded-xl bg-gold-soft/5 border border-gold-soft/10 flex items-center justify-center text-gold-soft/30"><Mail size={20} /></div>
                     <div>
                       <p className="text-[10px] font-black text-gold-soft/20 uppercase tracking-tight mb-1">Contact_Registry</p>
-                      <p className="text-base font-display font-black text-gold-soft italic uppercase truncate max-w-[200px]">{(order.user as SharedUser).email || 'N/A'}</p>
+                      <p className="text-base font-display font-black text-gold-soft italic uppercase truncate max-w-[200px]">{orderUser?.email || 'N/A'}</p>
                     </div>
                   </div>
                 </div>

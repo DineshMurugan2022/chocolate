@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import api from '@/utils/api';
-import { ShoppingBag, Zap, Settings, Hammer, Package, Check, Info, ArrowRight, Star, Plus } from 'lucide-react';
+import { Settings, Check, Star, Plus, Package, Zap } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
@@ -9,12 +9,10 @@ import HoverRevealProductCard from '@/components/HoverRevealProductCard';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/cartSlice';
 import GoldenScrollPath from '@/components/GoldenScrollPath';
-import FloatingIngredients from '@/components/FloatingIngredients';
-import { fadeDown, fadeUp, stagger } from '@/utils/motion';
 import SEO from '@/components/SEO';
 import KababImg from '@/assets/KABAB.png';
 
-const HardwareSection = ({ id, title, subtitle, description, image, features, hotspots, index }: any) => {
+const HardwareSection = ({ id, title, description, image, features, hotspots, index }: any) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -88,8 +86,6 @@ export default function Accessories() {
   const [loading, setLoading] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const dispatch = useDispatch();
-  const reduceMotion = useReducedMotion();
-  const sectionViewport = { once: true, margin: '0px 0px -120px 0px' };
 
   const hardware = [
     {
@@ -215,7 +211,7 @@ export default function Accessories() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                {products.map((p, idx) => (
+                {products.map((p) => (
                   <motion.div key={p._id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }}>
                     <HoverRevealProductCard
                       product={p}

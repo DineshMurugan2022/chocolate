@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import api from '@/utils/api';
-import { ShoppingBag, ChevronDown, Check, Zap, Star, ShieldCheck, Mail, Phone, MapPin, Sparkles } from 'lucide-react';
+import { ShoppingBag, Zap, Star, ShieldCheck, Mail, Phone, MapPin, Sparkles } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';

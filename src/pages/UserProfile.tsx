@@ -1,26 +1,24 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../store/authSlice';
-import type { RootState } from '../store';
+import { logoutUser } from '../store/authSlice';
+import type { RootState, AppDispatch } from '../store';
 import api from '@/utils/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Calendar, MapPin, ChevronRight, User as UserIcon, Mail,
-  ShoppingBag, ShieldCheck, History, Globe, Zap, Cpu, Terminal,
-  Box, CreditCard, LogOut, X, Package, CheckCircle2, Hash
+  Calendar, MapPin, ChevronRight, Mail,
+  ShoppingBag, ShieldCheck, History,
+  CreditCard, LogOut, X, Package
 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Logo from '../components/Logo';
 import CartDrawer from '../components/CartDrawer';
-import CelestialBackground from '../components/CelestialBackground';
-import { OrderSkeleton } from '../components/Skeleton';
 import { fadeUp, stagger } from '@/utils/motion';
 
 export default function UserProfile() {
   const { user } = useSelector((state: RootState) => state.auth);
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,7 +44,7 @@ export default function UserProfile() {
   }, [user, fetchOrders]);
 
   const handleLogout = () => {
-    dispatch(logout());
+    dispatch(logoutUser());
     navigate('/');
   };
 
@@ -234,7 +232,7 @@ export default function UserProfile() {
                                   <p className="font-body text-[8px] uppercase text-cocoa-deep/30 tracking-[0.4em] font-black">Order ID</p>
                                   <p className="font-body text-xs text-cocoa-deep font-black tracking-tight">#{order._id.slice(-8).toUpperCase()}</p>
                                 </div>
-                                <div className={`px-4 py-1.5 rounded-full text-[8px] font-body font-black uppercase tracking-[0.2em] shadow-inner ${order.status === 'Delivered'
+                                <div className={`px-4 py-1.5 rounded-full text-[8px] font-body font-black uppercase tracking-[0.2em] shadow-inner ${order.status === 'completed' || order.status === 'paid'
                                   ? 'bg-burnt-caramel/10 text-burnt-caramel border border-burnt-caramel/10'
                                   : 'bg-cocoa-deep/5 text-cocoa-deep/30 border border-gold-soft/10'
                                   }`}>
@@ -302,9 +300,6 @@ export default function UserProfile() {
                       <h3 className="text-2xl font-display italic font-black uppercase text-cocoa-deep">Security <span className="text-burnt-caramel font-light">Settings</span></h3>
                       <p className="font-body text-[9px] text-cocoa-deep/30 uppercase tracking-widest max-w-xs mx-auto font-black leading-loose">Your account credentials are secured with end-to-end encryption.</p>
                     </div>
-                    <button className="h-12 px-10 bg-white/50 border border-gold-soft/10 text-cocoa-deep rounded-xl font-body text-[8px] font-black uppercase tracking-widest hover:bg-cocoa-deep hover:text-white transition-all shadow-sm">
-                      Update Password
-                    </button>
                   </motion.div>
                 )}
 

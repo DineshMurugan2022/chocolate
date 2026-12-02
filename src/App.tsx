@@ -3,10 +3,13 @@ import { store } from '@/store';
 import type { RootState, AppDispatch } from '@/store';
 import { SocketProvider } from '@/context/SocketContext';
 import { fetchWishlist } from '@/store/wishlistSlice';
+import { fetchCurrentUser } from '@/store/authSlice';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import NotFound from '@/pages/NotFound';
 
 const Home = lazy(() => import('@/pages/Home'));
 const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
@@ -112,6 +115,7 @@ function PageWrapper() {
                 </ProtectedRoute>
               } 
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>
       </Suspense>
@@ -125,25 +129,35 @@ function AppContent() {
 
   useEffect(() => {
     if (user) {
+      dispatch(fetchCurrentUser());
+    }
+    // Verify stored session once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (user) {
       dispatch(fetchWishlist());
     }
   }, [user, dispatch]);
 
   return (
-    <SocketProvider>
-      <div className="relative w-full">
-        <div className="noise-bg" />
-        <SmoothScroll />
-        <ChocolateCursor />
-        <FallingSprinkles />
-        <Router>
-          <PageWrapper />
-          <CartNotification />
-          <SocialProofToast />
-          <Toaster position="bottom-right" />
-        </Router>
-      </div>
-    </SocketProvider>
+    <ErrorBoundary>
+      <SocketProvider>
+        <div className="relative w-full">
+          <div className="noise-bg" />
+          <SmoothScroll />
+          <ChocolateCursor />
+          <FallingSprinkles />
+          <Router>
+            <PageWrapper />
+            <CartNotification />
+            <SocialProofToast />
+            <Toaster position="bottom-right" />
+          </Router>
+        </div>
+      </SocketProvider>
+    </ErrorBoundary>
   );
 }
 

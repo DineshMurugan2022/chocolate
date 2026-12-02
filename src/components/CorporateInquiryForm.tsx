@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, FileText, CheckCircle2, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, Loader2 } from 'lucide-react';
 import api from '@/utils/api';
 import toast from 'react-hot-toast';
 export default function CorporateInquiryForm() {
@@ -67,33 +67,6 @@ export default function CorporateInquiryForm() {
   return (
     <div className="max-w-4xl mx-auto relative group">
        <div className="absolute inset-0 bg-gold-soft/5 blur-[100px] rounded-[100px] opacity-0 group-hover:opacity-100 transition-all duration-1000" />
-       
-       {/* Boutique Catalogue Section - Prominent & Differentiated */}
-       <motion.div 
-         initial={{ opacity: 0, y: 30 }}
-         whileInView={{ opacity: 1, y: 0 }}
-         viewport={{ once: true }}
-         className="mb-12 p-1 bg-gradient-to-r from-gold-soft/20 via-gold-soft to-gold-soft/20 rounded-[40px] shadow-[0_20px_50px_rgba(212,175,55,0.1)] group transition-all duration-700 hover:shadow-[0_30px_70px_rgba(212,175,55,0.2)]"
-       >
-          <div className="bg-cocoa-deep/90 backdrop-blur-3xl rounded-[38px] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-             <div className="flex items-center gap-8">
-                <div className="size-20 rounded-2xl bg-gold-soft/10 border border-gold-soft/20 flex items-center justify-center relative overflow-hidden group">
-                   <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                   <FileText className="text-gold-soft size-10" />
-                </div>
-                <div className="space-y-2 text-center md:text-left">
-                   <span className="font-body text-[10px] text-gold-soft font-black uppercase tracking-[0.5em]">Inventory of Excellence</span>
-                   <h3 className="text-3xl font-display italic font-black text-ivory-warm">Full Event Catalogue <span className="text-gold-soft">2026</span></h3>
-                </div>
-             </div>
-             <button 
-               type="button"
-               className="px-10 py-5 bg-gold-soft text-black font-body font-black text-[10px] uppercase tracking-[0.4em] rounded-full hover:bg-white hover:scale-105 transition-all shadow-xl flex items-center gap-4 group"
-             >
-                Download Masterfile <div className="size-6 rounded-full bg-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-colors">→</div>
-             </button>
-          </div>
-       </motion.div>
 
        <form 
          onSubmit={handleSubmit}

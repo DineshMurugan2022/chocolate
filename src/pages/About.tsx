@@ -2,8 +2,9 @@ import { motion, useScroll, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import CartDrawer from '../components/CartDrawer';
 import Logo from '../components/Logo';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowRight, ShieldCheck, Globe, Zap } from 'lucide-react';
 import milestoneImg1 from '../assets/product/WhatsApp Image 2026-03-20 at 12.57.15 PM.jpeg';
 import milestoneImg2 from '../assets/product/WhatsApp Image 2026-03-20 at 12.57.15 PM(1).jpeg';
@@ -42,6 +43,7 @@ const milestones = [
 
 export default function About() {
   const navigate = useNavigate();
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const sectionViewport = { once: true, margin: '0px 0px -120px 0px' };
@@ -58,7 +60,8 @@ export default function About() {
         title="Our Story & Heritage Registry | British Chocolate Store"
         description="Discover the history and heritage of the British Chocolate Store. From our molecular extraction processes to our curated estate registries."
       />
-      <Header setIsCartOpen={() => { }} />
+      <Header setIsCartOpen={setIsCartOpen} />
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
       {/* Hero: The Heritage Matrix */}
       <motion.section

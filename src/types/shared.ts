@@ -1,3 +1,9 @@
+/**
+ * AUTO-GENERATED - DO NOT EDIT DIRECTLY
+ * This file is synchronized from the root /shared directory.
+ * To make changes, edit /shared/types/index.ts and run "npm run sync"
+ */
+
 export interface Product {
   _id: string;
   name: string;
@@ -16,7 +22,6 @@ export interface Product {
   events?: string[];
   cacaoContent?: string;
   notes?: string;
-  color?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -28,6 +33,14 @@ export interface User {
   role?: 'user' | 'admin';
 }
 
+export type SubscriptionTier = 'bronze' | 'silver' | 'gold';
+
+export interface CartBoxProduct {
+  product: string;
+  quantity: number;
+  name?: string;
+}
+
 export interface CartItem {
   id: string;
   name: string;
@@ -36,6 +49,8 @@ export interface CartItem {
   image: string;
   category?: string;
   subItems?: string[];
+  boxProducts?: CartBoxProduct[];
+  subscriptionTier?: SubscriptionTier;
 }
 
 export type CartItemInput = Omit<CartItem, 'id' | 'quantity'> & {
@@ -48,7 +63,8 @@ export interface Order {
   _id: string;
   user: string | User;
   items: {
-    product: string | Product;
+    product?: string | Product;
+    subscriptionTier?: SubscriptionTier;
     name: string;
     price: number;
     quantity: number;

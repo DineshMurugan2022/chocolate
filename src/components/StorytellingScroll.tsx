@@ -1,5 +1,5 @@
 import { motion, useScroll, useSpring, useTransform, animate } from 'framer-motion';
-import { useRef, useEffect, useState, useMemo } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { useWindowSize } from '@/hooks/useWindowSize';
 import { createRandom } from '@/utils/random';
 
@@ -109,29 +109,36 @@ function Marquee({ text, speed = 40 }: { text: string; speed?: number }) {
 }
 
 // ── Phase Indicator ───────────────────────────────────────────────────────────
+const PHASES = ['ORIGIN', 'MUTATION', 'REGISTRY', 'SYNTHESIS'];
+
+function PhaseMarker({ label, index, progress }: { label: string; index: number; progress: any }) {
+   const start = index * 0.25;
+   const end = (index + 1) * 0.25;
+   const op = useTransform(progress, [start - 0.1, start, end - 0.05, end], [0.15, 1, 1, 0.15]);
+   const scale = useTransform(progress, [start - 0.1, start, end - 0.05, end], [0.8, 1.1, 1.1, 0.8]);
+   const barHeight = useTransform(progress, [start, end], ['0%', '100%']);
+
+   return (
+      <motion.div style={{ opacity: op, scale }} className="flex items-center gap-3 md:gap-5 group pointer-events-auto">
+         <div className="w-[2px] h-8 md:h-14 bg-gold-soft/10 relative overflow-hidden rounded-full backdrop-blur-sm">
+            <motion.div 
+               style={{ height: barHeight }} 
+               className="absolute top-0 left-0 w-full bg-gold-soft shadow-[0_0_15px_rgba(212,175,55,0.6)]" 
+            />
+         </div>
+         <span className="font-body text-[7px] md:text-[9px] font-black uppercase tracking-[0.4em] text-ivory-warm drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] group-hover:text-gold-soft transition-colors whitespace-nowrap">
+            {label}
+         </span>
+      </motion.div>
+   );
+}
+
 function PhaseIndicator({ progress }: { progress: any }) {
-   const PHASES = ['ORIGIN', 'MUTATION', 'REGISTRY', 'SYNTHESIS'];
    return (
       <div className="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 flex flex-col gap-6 md:gap-10 z-[100] hidden sm:flex pointer-events-none">
-         {PHASES.map((p, i) => {
-            const start = i * 0.25;
-            const end = (i + 1) * 0.25;
-            const op = useTransform(progress, [start - 0.1, start, end - 0.05, end], [0.15, 1, 1, 0.15]);
-            const scale = useTransform(progress, [start - 0.1, start, end - 0.05, end], [0.8, 1.1, 1.1, 0.8]);
-            return (
-               <motion.div key={p} style={{ opacity: op, scale }} className="flex items-center gap-3 md:gap-5 group pointer-events-auto">
-                  <div className="w-[2px] h-8 md:h-14 bg-gold-soft/10 relative overflow-hidden rounded-full backdrop-blur-sm">
-                     <motion.div 
-                        style={{ height: useTransform(progress, [start, end], ['0%', '100%']) }} 
-                        className="absolute top-0 left-0 w-full bg-gold-soft shadow-[0_0_15px_rgba(212,175,55,0.6)]" 
-                     />
-                  </div>
-                  <span className="font-body text-[7px] md:text-[9px] font-black uppercase tracking-[0.4em] text-ivory-warm drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] group-hover:text-gold-soft transition-colors whitespace-nowrap">
-                     {p}
-                  </span>
-               </motion.div>
-            );
-         })}
+         {PHASES.map((p, i) => (
+            <PhaseMarker key={p} label={p} index={i} progress={progress} />
+         ))}
       </div>
    );
 }

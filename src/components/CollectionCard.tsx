@@ -10,6 +10,15 @@ interface CollectionCardProps {
   isLogo?: boolean;
 }
 
+function Filigree({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={`absolute size-16 md:size-24 pointer-events-none opacity-0 group-hover:opacity-60 transition-all duration-1000 fill-gold-soft ${className}`}>
+      <path d="M10,10 Q30,10 30,30 T50,50 Q10,50 10,10 Z M0,0 L10,0 Q10,10 0,10 Z" />
+      <path d="M20,10 C20,10 40,20 40,40 C40,60 20,70 10,70" fill="none" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
 export default function CollectionCard({ title, image, description, onClick, shape = "portrait", isLogo = false }: CollectionCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   
@@ -39,14 +48,6 @@ export default function CollectionCard({ title, image, description, onClick, sha
     landscape: "aspect-video rounded-[3rem]",
     circle: "aspect-square rounded-full"
   };
-
-  // Filigree Corner Component
-  const Filigree = ({ className }: { className?: string }) => (
-    <svg viewBox="0 0 100 100" className={`absolute size-16 md:size-24 pointer-events-none opacity-0 group-hover:opacity-60 transition-all duration-1000 fill-gold-soft ${className}`}>
-      <path d="M10,10 Q30,10 30,30 T50,50 Q10,50 10,10 Z M0,0 L10,0 Q10,10 0,10 Z" />
-      <path d="M20,10 C20,10 40,20 40,40 C40,60 20,70 10,70" fill="none" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
 
   return (
     <div className="perspective-2000">

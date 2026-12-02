@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, Lock, User, ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { useMutation } from '@tanstack/react-query';
-import { setCredentials, closeAuthModal } from '../store/authSlice';
+import { setCredentials } from '../store/authSlice';
 import api from '@/utils/api';
 import Logo from './Logo';
 import toast from 'react-hot-toast';
@@ -50,8 +50,8 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       toast.error('Name must be at least 2 characters');
       return;
     }
-    if (formData.password.length < 6) {
-      toast.error('Password must be at least 6 characters');
+    if (!isLogin && formData.password.length < 8) {
+      toast.error('Password must be at least 8 characters');
       return;
     }
     mutation.mutate(formData);

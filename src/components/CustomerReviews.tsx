@@ -11,7 +11,7 @@ interface Review {
   user: {
     _id: string;
     name: string;
-  };
+  } | null;
   rating: number;
   comment: string;
   isVerified: boolean;
@@ -146,10 +146,10 @@ export default function CustomerReviews({ productId }: CustomerReviewsProps) {
               <div className="flex items-center justify-between mt-4 pt-6 border-t border-gold-soft/5">
                 <div className="flex items-center gap-4">
                   <div className="size-10 rounded-xl bg-gold-soft/5 border border-gold-soft/10 flex items-center justify-center text-gold-soft/40 text-[11px] font-black uppercase group-hover:bg-gold-soft group-hover:text-black transition-all">
-                    {review.user.name.charAt(0)}
+                    {review.user?.name?.charAt(0) || '?'}
                   </div>
                   <div>
-                    <p className="text-sm font-display font-black text-gold-soft italic">{review.user.name}</p>
+                    <p className="text-sm font-display font-black text-gold-soft italic">{review.user?.name || 'Former Member'}</p>
                     {review.isVerified && (
                       <div className="flex items-center gap-2 text-gold-soft/40 text-[8px] font-black uppercase tracking-[0.2em] mt-1">
                         <CheckCircle2 size={10} className="text-gold-soft/60" />
